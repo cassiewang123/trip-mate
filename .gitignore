@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.releases/
+.dist.next
 *.local
 
 # 敏感配置：本地环境变量文件（仅 .env.example 可入库）
