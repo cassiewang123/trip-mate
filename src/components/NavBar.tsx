@@ -10,7 +10,7 @@ export default function NavBar() {
       className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between md:gap-5"
     >
       <a href="#top" className="flex items-center gap-2.5 font-extrabold text-white" aria-label="出逃计划 Trip Mate 首页">
-        <img src="/favicon.svg" alt="出逃计划 Trip Mate logo" className="h-9 w-9 rounded-lg" />
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="出逃计划 Trip Mate logo" className="h-9 w-9 rounded-lg" />
         <span className="flex items-baseline gap-1.5">
           <span className="font-display text-lg tracking-wide">出逃计划</span>
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">Trip Mate</span>
