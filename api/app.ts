@@ -36,7 +36,7 @@ app.use('/api', apiRoutes)
  */
 app.use(
   '/api/health',
-  (_req: Request, res: Response, _next: NextFunction): void => {
+  (_req: Request, res: Response): void => {
     res.status(200).json({
       success: true,
       message: 'ok',
@@ -51,8 +51,8 @@ const clientDist = path.resolve(__dirname, '../dist')
 app.use(express.static(clientDist))
 
 /**
- * SPA 回退：非 /api 的 GET 请求统一返回 index.html，交给前端路由处理
- * 避免刷新 /other 等前端路由时命中 JSON 404
+ * SPA 回退：非 /api 的 GET 请求统一返回 index.html
+ * nginx 负责生产环境中的前端路由与 404。
  */
 app.get(/^\/(?!api).*/, (_req: Request, res: Response) => {
   res.sendFile(path.join(clientDist, 'index.html'))
@@ -62,6 +62,7 @@ app.get(/^\/(?!api).*/, (_req: Request, res: Response) => {
  * error handler middleware
  */
 app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
+  void _next;
   console.error('[api error]', error)
   res.status(500).json({
     success: false,
