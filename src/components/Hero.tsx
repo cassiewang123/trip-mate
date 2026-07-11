@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Wand2, Printer } from 'lucide-react';
 import NavBar from './NavBar';
 
-const heroBg = `${import.meta.env.BASE_URL}assets/images/hero-travel-landscape.webp`;
+const heroBg = `${import.meta.env.BASE_URL}assets/images/hero-coastal-highway.jpg`;
 
 const steps = [
   { icon: MapPin, title: '1. 填写出行情境', desc: '目的地、日期、天数、同行人、预算、偏好，一次填齐' },
