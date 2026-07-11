@@ -30,3 +30,6 @@ dist-ssr
 *.sln
 *.sw?
 .vite
+
+# 参赛帖截图（非代码资源）
+screenshots/
