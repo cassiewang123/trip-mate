@@ -5,7 +5,7 @@ import NavBar from './NavBar';
 const heroBg =
   'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=' +
   encodeURIComponent(
-    'cinematic travel landscape, mountain lake at golden sunset, warm atmospheric light, editorial photography, depth and mist, wide panoramic composition',
+    'aerial coastal highway winding along rugged cliffside at turquoise ocean, warm golden hour light, soft sea mist, lone lighthouse in distance, cinematic editorial travel photography, wide panoramic composition, muted teal and amber tones',
   ) +
   '&image_size=landscape_16_9';
 
