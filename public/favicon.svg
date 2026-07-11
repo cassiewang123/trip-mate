@@ -1,4 +1,27 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="32" height="32" fill="#0A0B0D"/>
-<path d="M26.6677 23.7149H8.38057V20.6496H5.33301V8.38159H26.6677V23.7149ZM8.38057 20.6496H23.6201V11.4482H8.38057V20.6496ZM16.0011 16.0021L13.8461 18.1705L11.6913 16.0021L13.8461 13.8337L16.0011 16.0021ZM22.0963 16.0008L19.9414 18.1691L17.7865 16.0008L19.9414 13.8324L22.0963 16.0008Z" fill="#32F08C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8734A"/>
+      <stop offset="100%" stop-color="#2EC4A2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Abstract "出" shape: two stacked mountain/arrow peaks formed by bold strokes -->
+  <!-- Lower peak (wider base) -->
+  <path d="M 120 330 L 200 230 L 280 330"
+        stroke="white" stroke-width="34" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper peak (narrower, offset right) -->
+  <path d="M 232 250 L 312 150 L 392 250"
+        stroke="white" stroke-width="34" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vertical center stem connecting both peaks -->
+  <line x1="312" y1="150" x2="312" y2="380"
+        stroke="white" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Small accent dot -->
+  <circle cx="120" cy="160" r="14" fill="white" opacity="0.4"/>
 </svg>
