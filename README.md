@@ -48,8 +48,8 @@ npm run dev
 ```
 
 - 前端：http://localhost:5173/
-- 后端：http://localhost:3001/api
-- Vite 已配置 `/api` 代理到 3001，前端可直接 fetch `/api/*`
+- 后端：http://localhost:8000/api
+- Vite 已配置 `/api` 代理到 8000，前端可直接 fetch `/api/*`
 
 ## 生产部署
 
@@ -64,7 +64,7 @@ vi .env                # 填入真实值
 
 | 变量 | 说明 | 默认 |
 |------|------|------|
-| `PORT` | Express 监听端口 | `3001` |
+| `PORT` | Express 监听端口 | `8000` |
 | `NODE_ENV` | 运行环境，生产设为 `production` | — |
 | `DATABASE_URL` | 数据库连接串（预留，当前为内存数据） | — |
 | `*_API_KEY` | 各平台 API 密钥（预留，接入真实数据源时启用） | — |
@@ -91,7 +91,7 @@ bash scripts/deploy.sh root@<服务器IP> /var/www/chutaojihua
 部署后验证：
 
 ```bash
-curl http://<服务器IP>:3001/api/health    # 期望 {"success":true,"message":"ok"}
+curl http://<服务器IP>:8000/api/health    # 期望 {"success":true,"message":"ok"}
 pm2 logs chutaojihua                       # 查看日志
 pm2 status                                # 查看进程状态
 ```
@@ -104,14 +104,14 @@ git clone <repo> /var/www/chutaojihua && cd /var/www/chutaojihua
 npm install
 npm run build
 cp .env.example .env && vi .env           # 配置环境变量
-PORT=3001 NODE_ENV=production tsx api/server.ts
+PORT=8000 NODE_ENV=production tsx api/server.ts
 
 # PM2 守护
 pm2 start "tsx api/server.ts" --name chutaojihua --env production
 pm2 save && pm2 startup                    # 开机自启
 ```
 
-单进程 Express 同时托管前端 `dist/` 与 `/api/*`，访问 `http://<IP>:3001/` 即前端，`/api/*` 即后端。SPA 前端路由刷新会自动回退到 `index.html`。
+单进程 Express 同时托管前端 `dist/` 与 `/api/*`，访问 `http://<IP>:8000/` 即前端，`/api/*` 即后端。SPA 前端路由刷新会自动回退到 `index.html`。
 
 ### 方案 C：前后端分离 + Nginx 反代
 
@@ -128,7 +128,7 @@ server {
     try_files $uri /index.html;           # SPA 回退
   }
   location /api/ {
-    proxy_pass http://127.0.0.1:3001;     # 反代到 Node
+    proxy_pass http://127.0.0.1:8000;     # 反代到 Node
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
   }
@@ -147,6 +147,6 @@ server {
 npm run check
 
 # 接口自测（后端启动后）
-curl http://localhost:3001/api/health
-curl "http://localhost:3001/api/budget/estimate?destination=中国|云南|昆明&style=1.35&factor=1.25&days=6"
+curl http://localhost:8000/api/health
+curl "http://localhost:8000/api/budget/estimate?destination=中国|云南|昆明&style=1.35&factor=1.25&days=6"
 ```

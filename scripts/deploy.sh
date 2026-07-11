@@ -48,6 +48,6 @@ ssh "$REMOTE" "cd $DEPLOY_DIR && \
   pm2 save"
 
 echo "==> 部署完成"
-echo "    访问: http://<服务器IP>:3001/"
-echo "    健康检查: http://<服务器IP>:3001/api/health"
+echo "    访问: http://<服务器IP>:8000/"
+echo "    健康检查: http://<服务器IP>:8000/api/health"
 echo "    日志: pm2 logs chutaojihua"
