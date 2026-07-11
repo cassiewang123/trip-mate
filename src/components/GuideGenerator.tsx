@@ -20,7 +20,7 @@ const preferences = ['独行安全', '美食探店', '摄影机位', '慢节奏'
 export default function GuideGenerator() {
   const { destinations } = useDestinations();
   const { companions } = useCompanions();
-  const { companionKey, preference, quickDestination, setQuickDestination } = useAppStore();
+  const { companionKey, preference, quickDestination } = useAppStore();
 
   // 核心 3 项
   const [destination, setDestination] = useState(quickDestination);

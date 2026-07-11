@@ -1,0 +1,18 @@
+[Unit]
+Description=Tripmate Express App (snowflow-site)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ospacer/snowflow-site/tripmate
+Environment=HOST=127.0.0.1
+Environment=PORT=9091
+Environment=NODE_ENV=production
+ExecStart=/home/ospacer/.local/bin/node /home/ospacer/snowflow-site/tripmate/node_modules/tsx/dist/cli.mjs api/server.ts
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/ospacer/snowflow-site/tripmate/logs/server.log
+StandardError=append:/home/ospacer/snowflow-site/tripmate/logs/server.log
+
+[Install]
+WantedBy=default.target
