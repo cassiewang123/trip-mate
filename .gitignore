@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# 敏感配置：本地环境变量文件（仅 .env.example 可入库）
+.env
+.env.local
+.env.*.local
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

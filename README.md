@@ -53,34 +53,85 @@ npm run dev
 
 ## 生产部署
 
-### 方案 A：单进程（推荐，最简单）
+### 环境变量配置（重要）
 
-`npm run build` 后由 Express 同时托管前端静态资源和 API，单端口暴露：
+项目通过 `.env` 管理环境变量，**`.env` 已被 .gitignore 排除，不会入库**。
 
 ```bash
-npm install        # 服务器上安装依赖
-npm run build      # 构建前端到 dist/
-PORT=3001 tsx api/server.ts   # 或编译后用 node 运行
-# 访问 http://your-server:3001/ 即前端，/api/* 即后端
+cp .env.example .env   # 本地或服务器上基于示例创建
+vi .env                # 填入真实值
 ```
 
-可用 PM2 守护：
+| 变量 | 说明 | 默认 |
+|------|------|------|
+| `PORT` | Express 监听端口 | `3001` |
+| `NODE_ENV` | 运行环境，生产设为 `production` | — |
+| `DATABASE_URL` | 数据库连接串（预留，当前为内存数据） | — |
+| `*_API_KEY` | 各平台 API 密钥（预留，接入真实数据源时启用） | — |
+
+> 当前数据全部为内置内存模块，无外部 API 调用，无需密钥即可运行。
+> 后续接入携程/Booking 等真实数据源时，将密钥填入 `.env`，切勿提交。
+
+### 方案 A：一键部署脚本（推荐）
+
+仓库提供 `scripts/deploy.sh`，本地构建后通过 rsync 推送到服务器并用 PM2 重启：
 
 ```bash
+# 前置：本机与服务器已配置 SSH 免密登录，服务器已安装 Node、PM2
+bash scripts/deploy.sh root@<服务器IP> /var/www/chutaojihua
+```
+
+脚本流程：
+1. 本地 `npm install && npm run build`
+2. rsync 同步代码（自动排除 `node_modules`、`.git`、`.env`、`dist`、`.trae`）
+3. 服务器 `npm install --omit=dev`
+4. 服务器检查 `.env`（不存在则从 `.env.example` 复制，需手动修改）
+5. PM2 重启 `chutaojihua` 进程
+
+部署后验证：
+
+```bash
+curl http://<服务器IP>:3001/api/health    # 期望 {"success":true,"message":"ok"}
+pm2 logs chutaojihua                       # 查看日志
+pm2 status                                # 查看进程状态
+```
+
+### 方案 B：服务器手动部署
+
+```bash
+# 服务器上
+git clone <repo> /var/www/chutaojihua && cd /var/www/chutaojihua
+npm install
+npm run build
+cp .env.example .env && vi .env           # 配置环境变量
+PORT=3001 NODE_ENV=production tsx api/server.ts
+
+# PM2 守护
 pm2 start "tsx api/server.ts" --name chutaojihua --env production
+pm2 save && pm2 startup                    # 开机自启
 ```
 
-### 方案 B：前后端分离部署
+单进程 Express 同时托管前端 `dist/` 与 `/api/*`，访问 `http://<IP>:3001/` 即前端，`/api/*` 即后端。SPA 前端路由刷新会自动回退到 `index.html`。
 
-- Nginx 托管 `dist/` 静态资源
+### 方案 C：前后端分离 + Nginx 反代
+
+- Nginx 托管 `dist/` 静态资源并做 SPA 回退
 - Node 进程只跑 `/api`，Nginx 反代 `/api/*` 到 Node 端口
 
 ```nginx
 server {
   listen 80;
-  root /path/to/chutaojihua/dist;
-  location / { try_files $uri /index.html; }
-  location /api/ { proxy_pass http://127.0.0.1:3001; }
+  server_name your-domain.com;
+  root /var/www/chutaojihua/dist;
+
+  location / {
+    try_files $uri /index.html;           # SPA 回退
+  }
+  location /api/ {
+    proxy_pass http://127.0.0.1:3001;     # 反代到 Node
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
 }
 ```
 

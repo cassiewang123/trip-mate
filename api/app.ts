@@ -51,6 +51,14 @@ const clientDist = path.resolve(__dirname, '../dist')
 app.use(express.static(clientDist))
 
 /**
+ * SPA 回退：非 /api 的 GET 请求统一返回 index.html，交给前端路由处理
+ * 避免刷新 /other 等前端路由时命中 JSON 404
+ */
+app.get(/^\/(?!api).*/, (_req: Request, res: Response) => {
+  res.sendFile(path.join(clientDist, 'index.html'))
+})
+
+/**
  * error handler middleware
  */
 app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
