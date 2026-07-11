@@ -1,4 +1,6 @@
-# 出逃计划 · AI 旅行攻略生成
+# 出逃计划 · Trip Mate
+
+> AI 旅行攻略生成网站 —— 面向自由行用户的旅行规划工具
 
 面向自由行用户的 AI 旅行攻略生成网站。用户选择目的地、日期、预算、天数、同行关系和旅行偏好后，AI 即时生成每日路线、酒店推荐、预算拆解、小红书热门攻略参考和避坑提醒。
 
@@ -26,7 +28,6 @@ chutaojihua/
 │   ├── pages/Home.tsx        # 首页
 │   └── store/appStore.ts     # zustand 全局状态
 ├── shared/types.ts           # 前后端共享类型
-└── .trae/documents/          # PRD 与技术架构文档
 ```
 
 ## API 一览
