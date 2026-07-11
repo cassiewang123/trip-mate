@@ -53,11 +53,11 @@ npm run build          # 构建前端到 dist/（tsc -b && vite build）
 npm run lint           # ESLint
 ```
 
-**端口约定（以代码为准，勿被 README 误导）**：
+**端口约定（全工程统一为 8000）**：
 - 前端开发服务器：`http://localhost:5173/`
-- 后端 API：`http://localhost:8000/api`（`api/server.ts` 默认 `PORT=8000`，可通过环境变量覆盖）
+- 后端 API：`http://localhost:8000/api`（`api/server.ts` 默认 `PORT=8000`，`.env.example` 与 README 均一致）
 - Vite 已配置 `/api` 代理到 `http://localhost:8000`，前端可直接 `fetch('/api/*')`
-- `.env.example` 中 `PORT=3001` 仅为示例值，本地默认仍是 8000
+- 如需改端口，同步修改 `api/server.ts` 默认值、`.env.example`、`vite.config.ts` 的 proxy target、README 四处，保持一致
 
 ## API 一览
 
@@ -98,7 +98,7 @@ npm run lint           # ESLint
 
 ## Git 工作流（强制）
 
-**每次有代码更新都必须提交并推送到远程 GitHub**，流程：
+**每次做完一个需求都必须提交本地 git 并推送到远程 GitHub，不得积压多个未提交改动。** 流程：
 
 1. `git status` / `git diff` 确认改动范围
 2. 按语义化前缀提交：
@@ -107,7 +107,7 @@ npm run lint           # ESLint
    - `docs:` 文档
    - `chore:` 杂项/配置
    - `refactor:` 重构
-3. `git push origin master`
+3. `git push origin master`（推送到 `git@github.com:cassiewang123/trip-mate.git`）
 4. 不要提交 `.env`、`node_modules/`、`dist/`（已被 `.gitignore` 排除）
 5. 不要使用 `git add -A`，按文件名添加，避免误入敏感文件
 6. 未经用户明确同意，不要执行 `--force` 推送、`reset --hard`、删除分支等破坏性操作
