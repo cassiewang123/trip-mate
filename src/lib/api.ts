@@ -21,9 +21,11 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+const apiBase = `${import.meta.env.BASE_URL}api`;
+
 export const api = {
-  destinations: () => request<DestinationOption[]>('/api/destinations'),
-  companions: () => request<Companion[]>('/api/companions'),
+  destinations: () => request<DestinationOption[]>(`${apiBase}/destinations`),
+  companions: () => request<Companion[]>(`${apiBase}/companions`),
   budgetEstimate: (params: {
     destination: string;
     style: number;
@@ -40,10 +42,10 @@ export const api = {
     if (params.customBudget && params.customBudget > 0) {
       qs.set('customBudget', String(params.customBudget));
     }
-    return request<BudgetEstimateResponse>(`/api/budget/estimate?${qs.toString()}`);
+    return request<BudgetEstimateResponse>(`${apiBase}/budget/estimate?${qs.toString()}`);
   },
   generateGuide: (body: GenerateGuideRequest) =>
-    request<GenerateGuideResponse>('/api/guide/generate', {
+    request<GenerateGuideResponse>(`${apiBase}/guide/generate`, {
       method: 'POST',
       body: JSON.stringify(body),
     }),
@@ -53,8 +55,8 @@ export const api = {
       limit: String(params.limit ?? 5),
       sort: params.sort ?? 'likes',
     });
-    return request<XhsGuidesResponse>(`/api/xhs-guides?${qs.toString()}`);
+    return request<XhsGuidesResponse>(`${apiBase}/xhs-guides?${qs.toString()}`);
   },
   hotels: (destination: string) =>
-    request<HotelsComparisonResponse>(`/api/hotels?destination=${encodeURIComponent(destination)}`),
+    request<HotelsComparisonResponse>(`${apiBase}/hotels?destination=${encodeURIComponent(destination)}`),
 };

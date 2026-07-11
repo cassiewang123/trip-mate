@@ -1,13 +1,7 @@
 import { ArrowRight, MapPin, Wand2, Printer } from 'lucide-react';
 import NavBar from './NavBar';
 
-// Hero 背景图：使用 trae 文生图接口生成旅行风景
-const heroBg =
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=' +
-  encodeURIComponent(
-    'cinematic travel landscape, mountain lake at golden sunset, warm atmospheric light, editorial photography, depth and mist, wide panoramic composition',
-  ) +
-  '&image_size=landscape_16_9';
+const heroBg = `${import.meta.env.BASE_URL}assets/images/hero-travel-landscape.webp`;
 
 const steps = [
   { icon: MapPin, title: '1. 填写出行情境', desc: '目的地、日期、天数、同行人、预算、偏好，一次填齐' },
