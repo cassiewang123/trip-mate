@@ -7,7 +7,7 @@ PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 DEPLOY_DIR="$PROJECT_DIR/.deploy"
 RELEASES_DIR="$DEPLOY_DIR/releases"
 CURRENT_LINK="$DEPLOY_DIR/current"
-LOCK_FILE="/home/ospacer/.local/state/snowflow-site-deploy.lock"
+LOCK_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/snowflow-site-deploy.lock"
 KEEP_RELEASES=5
 
 mkdir -p "$(dirname "$LOCK_FILE")" "$RELEASES_DIR"
